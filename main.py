@@ -14,6 +14,8 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000:
+        raise SystemExit(f"entry text must be 1-1000 chars, got {len(TEXT)}")
     path = sys.argv[1] if len(sys.argv) > 1 else OUTPUT_PATH
     os.umask(0o022)
     directory = os.path.dirname(path)
